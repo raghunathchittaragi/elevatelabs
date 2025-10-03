@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Raghunath Chittaragi</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Helvetica,Arial;min-height:100vh;margin:0;background:linear-gradient(180deg,#071029 0%, #071421 100%);color:#e6eef6;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:880px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:28px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center}
+    .avatar{width:120px;height:120px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:#052038}
+    h1{margin:0;font-size:22px}
+    p.role{margin:6px 0 14px;color:var(--muted);font-size:14px}
+    .contacts{display:flex;flex-direction:column;gap:10px}
+    .contact{background:var(--glass);padding:12px;border-radius:10px;display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,0.02)}
+    .icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,0.02)}
+    .label{font-size:13px;color:var(--muted)}
+    .value{font-size:16px;word-break:break-all}
+    .actions{margin-left:auto;display:flex;gap:8px}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:#e6eef6;cursor:pointer}
+    button:hover{transform:translateY(-2px)}
+    .footer{grid-column:1/-1;margin-top:12px;color:var(--muted);font-size:13px}
+    a{color:var(--accent);text-decoration:none}
+    @media (max-width:600px){.card{grid-template-columns:1fr; text-align:center}.avatar{margin:0 auto}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="avatar" aria-hidden="true">RC</div>
+    <div>
+      <h1>Raghunath Chittaragi</h1>
+      <p class="role">IT Support • DevOps Learner • MacBook Desktop Engineer aspirant</p>
+      <div class="contacts">
+        <div class="contact">
+          <div class="icon" aria-hidden="true">📞</div>
+          <div>
+            <div class="label">Phone</div>
+            <div class="value"><a href="tel:+918050173379">8050173379</a></div>
+          </div>
+          <div class="actions">
+            <button onclick="copyText('8050173379')" title="Copy phone">Copy</button>
+            <a href="https://wa.me/918050173379" target="_blank" rel="noopener"><button title="Open WhatsApp">WhatsApp</button></a>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="icon" aria-hidden="true">✉️</div>
+          <div>
+            <div class="label">Email</div>
+            <div class="value"><a href="mailto:raghunathchittaragi@gmail.com">raghunathchittaragi@gmail.com</a></div>
+          </div>
+          <div class="actions">
+            <button onclick="copyText('raghunathchittaragi@gmail.com')">Copy</button>
+            <a href="mailto:raghunathchittaragi@gmail.com"><button>Mail</button></a>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="icon" aria-hidden="true">📍</div>
+          <div>
+            <div class="label">Location</div>
+            <div class="value">Bangalore, India</div>
+          </div>
+          <div class="actions">
+            <button onclick="copyText('Bangalore, India')">Copy</button>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="icon" aria-hidden="true">🔗</div>
+          <div>
+            <div class="label">LinkedIn</div>
+            <div class="value"><a href="https://www.linkedin.com/in/raghunath-chittaragi-141359207" target="_blank" rel="noopener">/in/raghunath-chittaragi-141359207</a></div>
+          </div>
+          <div class="actions">
+            <button onclick="copyText('https://www.linkedin.com/in/raghunath-chittaragi-141359207')">Copy</button>
+            <a href="https://www.linkedin.com/in/raghunath-chittaragi-141359207" target="_blank" rel="noopener"><button>Open</button></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">Tip: Use the Copy buttons to quickly paste contact details into applications or messages.</div>
+    </div>
+  </main>
+
+  <script>
+    function copyText(text){
+      if(!navigator.clipboard){
+        const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();alert('Copied to clipboard')
+        return
+      }
+      navigator.clipboard.writeText(text).then(()=>{alert('Copied to clipboard')},()=>{alert('Unable to copy')})
+    }
+  </script>
+</body>
+</html>
